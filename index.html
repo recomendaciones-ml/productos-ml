@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="imagenes/icono.png" />
+  <title>Productos ML</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glow-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .glow-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(59,130,246,0.1), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .glow-card:hover::before { opacity: 1; }
+
+    .hero-glow {
+      background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(99,102,241,0.12) 0%, transparent 70%);
+    }
+
+    .tag-pill {
+      transition: all 0.2s ease;
+    }
+    .tag-pill:hover {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+    }
+    .tag-pill.active {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-anim {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { opacity: 1; transform: none; }
+      .float-anim { animation: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0b0d12] text-white selection:bg-violet-500/30">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#0b0d12]/70 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between flex-wrap gap-3">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">Productos ML</h1>
+        <p class="text-zinc-500 text-xs sm:text-sm">Las recomendaciones para tu hogar</p>
+      </div>
+      <nav class="hidden sm:flex items-center gap-1">
+        <a href="#categorias" class="tag-pill px-3 py-1.5 rounded-full text-sm text-zinc-400 border border-transparent">Hogar</a>
+        <a href="#categorias" class="tag-pill px-3 py-1.5 rounded-full text-sm text-zinc-400 border border-transparent">Tecnología</a>
+        <a href="#categorias" class="tag-pill px-3 py-1.5 rounded-full text-sm text-zinc-400 border border-transparent">Fitness</a>
+      </nav>
+      <a href="#categorias" class="bg-white text-black px-4 sm:px-5 py-2 rounded-full text-sm font-bold hover:bg-zinc-200 hover:scale-105 transition-all duration-300 shadow-lg shadow-white/10">
+        Ver Productos
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+    <div class="absolute top-20 left-1/4 w-96 h-96 bg-violet-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-blue-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-12 sm:pb-16 grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+      <div class="fade-up">
+        <span class="inline-block bg-white/5 border border-white/10 text-zinc-400 px-4 py-1.5 rounded-full text-xs sm:text-sm tracking-wide">
+          Productos que podrían interesarte
+        </span>
+        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black mt-5 leading-[1.1] tracking-tight">
+          Encuentra productos
+          <span class="block text-transparent bg-gradient-to-r from-zinc-400 to-zinc-600 bg-clip-text">útiles y llamativos</span>
+        </h2>
+        <p class="text-zinc-500 text-base sm:text-lg mt-4 leading-relaxed max-w-md">
+          Descubre tecnología, fitness, hogar, cocina y más. Los precios pueden variar dependiendo del tiempo de la oferta.
+        </p>
+        <div class="flex gap-3 mt-6 sm:mt-8 flex-wrap">
+          <a href="#categorias" class="bg-white text-black px-6 py-3 rounded-full font-bold hover:bg-zinc-200 hover:scale-105 transition-all duration-300 shadow-xl">
+            Explorar Productos
+          </a>
+        </div>
+      </div>
+
+      <!-- PRODUCTO DESTACADO -->
+      <div class="relative flex justify-center fade-up" style="transition-delay:0.15s">
+        <div class="absolute w-64 h-64 sm:w-80 sm:h-80 bg-violet-500/5 blur-[100px] rounded-full pointer-events-none"></div>
+        <div class="relative glow-card bg-gradient-to-b from-[#14161f] to-[#0e101a] border border-white/5 rounded-[1.75rem] sm:rounded-[2rem] p-4 sm:p-6 shadow-2xl w-full max-w-md hover:border-violet-500/30 transition-all duration-500">
+          <div class="aspect-square rounded-2xl sm:rounded-3xl overflow-hidden border border-white/5">
+            <img src="imagenes/escritoriogamer.png" alt="Escritorio Gamer RGB" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="mt-4 sm:mt-5">
+            <h3 class="text-xl sm:text-2xl font-black leading-snug">Escritorio Gamer RGB Con Enchufe y Gran Espacio</h3>
+            <div class="mt-3 flex items-baseline gap-3">
+              <span class="text-zinc-600 line-through text-base">$3,295.96</span>
+              <span class="text-emerald-400 text-2xl sm:text-3xl font-black">$2,431.80</span>
+            </div>
+            <p class="text-zinc-500 text-sm sm:text-base mt-3">Ideal para setup gamer, oficina o streaming. Incluye luces RGB y espacio amplio.</p>
+            <div class="flex gap-2 mt-3 flex-wrap">
+              <span class="bg-white/5 border border-white/5 text-zinc-400 px-3 py-1 rounded-full text-xs">⭐ 4.9</span>
+              <span class="bg-white/5 border border-white/5 text-zinc-400 px-3 py-1 rounded-full text-xs">🚚 Envío gratis</span>
+              <span class="bg-white/5 border border-white/5 text-zinc-400 px-3 py-1 rounded-full text-xs">🔥 Oferta limitada</span>
+            </div>
+            <a href="https://meli.la/113Ht2w" target="_blank" class="mt-4 sm:mt-5 block text-center w-full bg-white text-black py-3.5 sm:py-4 rounded-xl sm:rounded-2xl font-bold hover:bg-zinc-200 hover:scale-[1.02] transition-all duration-300 shadow-lg">
+              Ver Producto
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <section id="categorias" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div class="flex items-center justify-between flex-wrap gap-4 mb-6 sm:mb-8 fade-up">
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight">Categorías</h2>
+      <div class="flex gap-2 text-xs sm:text-sm text-zinc-500">
+        <span class="w-2 h-2 rounded-full bg-violet-400 inline-block"></span>
+        <span>Hogar</span>
+        <span class="w-2 h-2 rounded-full bg-blue-400 inline-block ml-2"></span>
+        <span>Tecnología</span>
+        <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block ml-2"></span>
+        <span>Fitness</span>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
+
+      <!-- HOGAR -->
+      <div class="glow-card bg-gradient-to-b from-[#14161f] to-[#0e101a] border border-white/5 rounded-[1.75rem] sm:rounded-[2rem] p-4 sm:p-6 hover:border-violet-500/20 hover:-translate-y-0.5 transition-all duration-500 fade-up">
+        <div class="aspect-video rounded-2xl sm:rounded-3xl overflow-hidden border border-white/5 mb-4 sm:mb-5">
+          <img src="imagenes/hogar.png" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black mb-4 flex items-center gap-2">
+          Hogar
+        </h3>
+
+        <div class="space-y-3">
+          <!-- Escritorio Gamer L -->
+          <div class="bg-white/[0.03] border border-white/5 rounded-xl sm:rounded-2xl p-3 sm:p-4 hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300">
+            <div class="flex items-center gap-3">
+              <img src="imagenes/escritoriogamerl.png" class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xl border border-white/5 flex-shrink-0" />
+              <div class="min-w-0 flex-1">
+                <p class="font-bold text-sm sm:text-base truncate">Escritorio Gamer en L</p>
+                <p class="text-zinc-600 text-xs mt-0.5 line-clamp-2">Escritorio Gamer Vivanido en L con Estación de Carga USB y Enchufes, Fibra de Carbono 120x100x75cm Reversible, Soporta 300kg, Mesa para PC Oficina y Gaming</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <span class="text-zinc-600 line-through text-xs">$3,476</span>
+                  <span class="text-emerald-400 font-black text-sm">$2,085.60</span>
+                </div>
+                <div class="flex gap-2 mt-1 flex-wrap">
+                  <span class="text-blue-400 text-xs">⭐ 4.5</span>
+                  <span class="text-rose-400 text-xs">🔥 Más vendido</span>
+                </div>
+              </div>
+              <a href="https://meli.la/15au3Xo" target="_blank" class="bg-white text-black px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-zinc-200 hover:scale-105 transition-all duration-300 flex-shrink-0">
+                Ver
+              </a>
+            </div>
+          </div>
+
+          <!-- Base Matrimonial LED -->
+          <div class="bg-white/[0.03] border border-white/5 rounded-xl sm:rounded-2xl p-3 sm:p-4 hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300">
+            <div class="flex items-center gap-3">
+              <img src="imagenes/basecamaled.png" class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xl border border-white/5 flex-shrink-0" />
+              <div class="min-w-0 flex-1">
+                <p class="font-bold text-sm sm:text-base truncate">Base Matrimonial Led</p>
+                <p class="text-zinc-600 text-xs mt-0.5 line-clamp-2">Furrific Cama Matrimonial Con Cabecera Tapizada, Base Metálica Con Almacenaje, Luces Rgb Led Inteligentes Y Estación De Carga 1.5m Usb, Recámara Moderna Base Boxs L205*h 110 *w138 Cm Fácil De Armar</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <span class="text-zinc-600 line-through text-xs">$3,006.74</span>
+                  <span class="text-emerald-400 font-black text-sm">$2,520.10</span>
+                </div>
+                <div class="flex gap-2 mt-1 flex-wrap">
+                  <span class="text-blue-400 text-xs">⭐ 4.7</span>
+                  <span class="text-rose-400 text-xs">🔥 Más vendido</span>
+                  <span class="text-amber-400 text-xs">💲 Oferta imperdible</span>
+                </div>
+              </div>
+              <a href="https://meli.la/1wUVgdj" target="_blank" class="bg-white text-black px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-zinc-200 hover:scale-105 transition-all duration-300 flex-shrink-0">
+                Ver
+              </a>
+            </div>
+          </div>
+
+          <!-- Buró/Mesita de noche -->
+          <div class="bg-white/[0.03] border border-white/5 rounded-xl sm:rounded-2xl p-3 sm:p-4 hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300">
+            <div class="flex items-center gap-3">
+              <img src="imagenes/buro.png" class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xl border border-white/5 flex-shrink-0" />
+              <div class="min-w-0 flex-1">
+                <p class="font-bold text-sm sm:text-base truncate">Buró / Mesita de noche</p>
+                <p class="text-zinc-600 text-xs mt-0.5 line-clamp-2">Buro Mesita de Noche Negro con Luz LED RGB y Estación de Carga USB</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <span class="text-zinc-600 line-through text-xs">$1,911.80</span>
+                  <span class="text-emerald-400 font-black text-sm">$919.58</span>
+                </div>
+                <div class="flex gap-2 mt-1 flex-wrap">
+                  <span class="text-blue-400 text-xs">⭐ 4.8</span>
+                  <span class="text-rose-400 text-xs">🔥 Más vendido</span>
+                  <span class="text-amber-400 text-xs">💲 Oferta imperdible</span>
+                </div>
+              </div>
+              <a href="https://meli.la/1kDdg1u" target="_blank" class="bg-white text-black px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-zinc-200 hover:scale-105 transition-all duration-300 flex-shrink-0">
+                Ver
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TECNOLOGÍA ==================== -->
+      <div class="glow-card bg-gradient-to-b from-[#14161f] to-[#0e101a] border border-white/5 rounded-[1.75rem] sm:rounded-[2rem] p-4 sm:p-6 hover:border-blue-500/20 hover:-translate-y-0.5 transition-all duration-500 fade-up" style="transition-delay:0.1s">
+        <div class="aspect-video rounded-2xl sm:rounded-3xl overflow-hidden border border-white/5 mb-4 sm:mb-5">
+          <img src="imagenes/tecnologia.png" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black mb-4 flex items-center gap-2">
+          Tecnología
+        </h3>
+
+        <div class="space-y-3">
+          <!-- Teclado Retroiluminado -->
+          <div class="bg-white/[0.03] border border-white/5 rounded-xl sm:rounded-2xl p-3 sm:p-4 hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300">
+            <div class="flex items-center gap-3">
+              <img src="imagenes/teclado.png" class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xl border border-white/5 flex-shrink-0" />
+              <div class="min-w-0 flex-1">
+                <p class="font-bold text-sm sm:text-base truncate">Teclado Retroiluminado</p>
+                <p class="text-zinc-600 text-xs mt-0.5 line-clamp-2">Teclado Alámbrico Con Iluminación Backlight Perfect Choice Negro Idioma Español Latinoamérica</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <span class="text-emerald-400 font-black text-sm">$489</span>
+                </div>
+                <span class="text-blue-400 text-xs">⭐ 4.9</span>
+              </div>
+              <a href="https://meli.la/1KFJnio" target="_blank" class="bg-white text-black px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-zinc-200 hover:scale-105 transition-all duration-300 flex-shrink-0">
+                Ver
+              </a>
+            </div>
+          </div>
+
+          <!-- Mousepad RGB -->
+          <div class="bg-white/[0.03] border border-white/5 rounded-xl sm:rounded-2xl p-3 sm:p-4 hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300">
+            <div class="flex items-center gap-3">
+              <img src="imagenes/mousepadrgb.png" class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xl border border-white/5 flex-shrink-0" />
+              <div class="min-w-0 flex-1">
+                <p class="font-bold text-sm sm:text-base truncate">Mousepad RGB</p>
+                <p class="text-zinc-600 text-xs mt-0.5 line-clamp-2">Alfombrilla Gamer Yixoo RGB XL con Diseño de Mapa Mundial, Base Antideslizante e Iluminación LED Multicolor (80x30 cm)</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <span class="text-emerald-400 font-black text-sm">$129.99</span>
+                </div>
+                <span class="text-blue-400 text-xs">⭐ 4.9 Recomendado</span>
+              </div>
+              <a href="https://meli.la/1jCnL8Y" target="_blank" class="bg-white text-black px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-zinc-200 hover:scale-105 transition-all duration-300 flex-shrink-0">
+                Ver
+              </a>
+            </div>
+          </div>
+
+          <!-- Mouse Gamer -->
+          <div class="bg-white/[0.03] border border-white/5 rounded-xl sm:rounded-2xl p-3 sm:p-4 hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300">
+            <div class="flex items-center gap-3">
+              <img src="imagenes/mousegamer.png" class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xl border border-white/5 flex-shrink-0" />
+              <div class="min-w-0 flex-1">
+                <p class="font-bold text-sm sm:text-base truncate">Mouse Gamer</p>
+                <p class="text-zinc-600 text-xs mt-0.5 line-clamp-2">Ratón Razer Essential DeathAdder Negro</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <span class="text-emerald-400 font-black text-sm">$469</span>
+                </div>
+                <span class="text-blue-400 text-xs">⭐ 4.8</span>
+              </div>
+              <a href="https://meli.la/1t8HZhq" target="_blank" class="bg-white text-black px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-zinc-200 hover:scale-105 transition-all duration-300 flex-shrink-0">
+                Ver
+              </a>
+            </div>
+          </div>
+
+          <!-- Base de refrigeración -->
+          <div class="bg-white/[0.03] border border-white/5 rounded-xl sm:rounded-2xl p-3 sm:p-4 hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300">
+            <div class="flex items-center gap-3">
+              <img src="imagenes/enfriadorlaptop.png" class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xl border border-white/5 flex-shrink-0" />
+              <div class="min-w-0 flex-1">
+                <p class="font-bold text-sm sm:text-base truncate">Base de refrigeración</p>
+                <p class="text-zinc-600 text-xs mt-0.5 line-clamp-2">Base De Refrigeración Ajustable Para Portátil Con Pantalla Digital Led Y 6 Ventiladores Rgb + 1 Soporte Para Teléfono + 2 Puertos De Carga Usb</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <span class="text-emerald-400 font-black text-sm">$289.06</span>
+                </div>
+                <div class="flex gap-2 mt-1 flex-wrap">
+                  <span class="text-blue-400 text-xs">⭐ 4.6</span>
+                  <span class="text-rose-400 text-xs">🔥 Más vendido</span>
+                </div>
+              </div>
+              <a href="https://meli.la/1SZwKAD" target="_blank" class="bg-white text-black px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-zinc-200 hover:scale-105 transition-all duration-300 flex-shrink-0">
+                Ver
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== FITNESS ==================== -->
+      <div class="glow-card bg-gradient-to-b from-[#14161f] to-[#0e101a] border border-white/5 rounded-[1.75rem] sm:rounded-[2rem] p-4 sm:p-6 hover:border-emerald-500/20 hover:-translate-y-0.5 transition-all duration-500 fade-up" style="transition-delay:0.2s">
+        <div class="aspect-video rounded-2xl sm:rounded-3xl overflow-hidden border border-white/5 mb-4 sm:mb-5">
+          <img src="imagenes/fitness.png" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black mb-4 flex items-center gap-2">
+          Fitness
+        </h3>
+
+        <div class="space-y-3">
+          <!-- TES7O -->
+          <div class="bg-white/[0.03] border border-white/5 rounded-xl sm:rounded-2xl p-3 sm:p-4 hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300">
+            <div class="flex items-center gap-3">
+              <img src="imagenes/testo.png" class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xl border border-white/5 flex-shrink-0" />
+              <div class="min-w-0 flex-1">
+                <p class="font-bold text-sm sm:text-base truncate">TES7O</p>
+                <p class="text-zinc-600 text-xs mt-0.5 line-clamp-2">TES70 Vitaminas Hombres | Maca Negra Peruana, Fenogreco, Creatina, Arginina, Cúrcuma (curcumina), Zinc Y Más | Precursor Natural - 180 Cápsula</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <span class="text-zinc-600 line-through text-xs">$559</span>
+                  <span class="text-emerald-400 font-black text-sm">$378</span>
+                </div>
+                <span class="text-blue-400 text-xs">⭐ 4.5</span>
+                <span class="text-rose-400 text-xs">🔥 Más vendido</span>
+                <span class="text-amber-400 text-xs"> 💲Oferta imperdible</span>
+              </div>
+              <a href="https://meli.la/2gwVygf" target="_blank" class="bg-white text-black px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-zinc-200 hover:scale-105 transition-all duration-300 flex-shrink-0">
+                Ver
+              </a>
+            </div>
+          </div>
+
+          <!-- Omega 3 -->
+          <div class="bg-white/[0.03] border border-white/5 rounded-xl sm:rounded-2xl p-3 sm:p-4 hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300">
+            <div class="flex items-center gap-3">
+              <img src="imagenes/omega3.png" class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xl border border-white/5 flex-shrink-0" />
+              <div class="min-w-0 flex-1">
+                <p class="font-bold text-sm sm:text-base truncate">Omega 3</p>
+                <p class="text-zinc-600 text-xs mt-0.5 line-clamp-2">Omega 3 De Salmón 120 Cápsulas (Alto EPA y DHA) Salmon Oil Oby</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <span class="text-zinc-600 line-through text-xs">$549</span>
+                  <span class="text-emerald-400 font-black text-sm">$375.01</span>
+                </div>
+                <div class="flex gap-2 mt-1 flex-wrap">
+                  <span class="text-blue-400 text-xs">⭐ 4.8</span>
+                  <span class="text-rose-400 text-xs">🔥 Más vendido</span>
+                </div>
+              </div>
+              <a href="https://meli.la/14AnoUx" target="_blank" class="bg-white text-black px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-zinc-200 hover:scale-105 transition-all duration-300 flex-shrink-0">
+                Ver
+              </a>
+            </div>
+          </div>
+
+          <!-- Shaker -->
+          <div class="bg-white/[0.03] border border-white/5 rounded-xl sm:rounded-2xl p-3 sm:p-4 hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300">
+            <div class="flex items-center gap-3">
+              <img src="imagenes/shaker.png" class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xl border border-white/5 flex-shrink-0" />
+              <div class="min-w-0 flex-1">
+                <p class="font-bold text-sm sm:text-base truncate">Shaker</p>
+                <p class="text-zinc-600 text-xs mt-0.5 line-clamp-2">Shaker Proteina Vaso Mezclador Proteina Para Proteina Gym</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <span class="text-zinc-600 line-through text-xs">$190</span>
+                  <span class="text-emerald-400 font-black text-sm">$98.80</span>
+                </div>
+                <div class="flex gap-2 mt-1 flex-wrap">
+                  <span class="text-blue-400 text-xs">⭐ 4.7</span>
+                  <span class="text-rose-400 text-xs">🔥 Más vendido</span>
+                </div>
+              </div>
+              <a href="https://meli.la/1wCuCpC" target="_blank" class="bg-white text-black px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-zinc-200 hover:scale-105 transition-all duration-300 flex-shrink-0">
+                Ver
+              </a>
+            </div>
+          </div>
+
+          <!-- Bicicleta de Montaña -->
+          <div class="bg-white/[0.03] border border-white/5 rounded-xl sm:rounded-2xl p-3 sm:p-4 hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300">
+            <div class="flex items-center gap-3">
+              <img src="imagenes/bicimontana.png" class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xl border border-white/5 flex-shrink-0" />
+              <div class="min-w-0 flex-1">
+                <p class="font-bold text-sm sm:text-base truncate">Bicicleta de Montaña</p>
+                <p class="text-zinc-600 text-xs mt-0.5 line-clamp-2">Bicicleta De Montaña Terrafit Crow 29 21v Naranja M</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <span class="text-zinc-600 line-through text-xs">$6,284.29</span>
+                  <span class="text-emerald-400 font-black text-sm">$3,959.10</span>
+                </div>
+                <div class="flex gap-2 mt-1 flex-wrap">
+                  <span class="text-blue-400 text-xs">⭐ 4.7</span>
+                  <span class="text-rose-400 text-xs">🔥 Más vendido</span>
+                  <span class="text-amber-400 text-xs"> 💲Oferta imperdible</span>
+                </div>
+              </div>
+              <a href="https://meli.la/2TNEt4q" target="_blank" class="bg-white text-black px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-zinc-200 hover:scale-105 transition-all duration-300 flex-shrink-0">
+                Ver
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 fade-up">
+    <div class="relative bg-gradient-to-b from-[#14161f] to-[#0e101a] border border-white/5 rounded-[2rem] sm:rounded-[2.5rem] p-8 sm:p-12 lg:p-16 text-center overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-r from-violet-500/5 via-transparent to-blue-500/5 pointer-events-none"></div>
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-1 bg-gradient-to-r from-transparent via-violet-500/20 to-transparent pointer-events-none"></div>
+
+      <div class="relative">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+          Las ofertas mostradas pueden cambiar
+        </h2>
+        <p class="text-zinc-500 mt-4 sm:mt-5 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          Esta es una página de recomendaciones de productos, las ofertas mostradas pueden cambiar en ML.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 mt-6 sm:mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="font-black text-lg sm:text-xl bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">Productos ML</h3>
+        <p class="text-zinc-600 text-xs sm:text-sm mt-1">Página de recomendaciones de productos de ML.</p>
+      </div>
+      <div class="flex gap-3 sm:gap-4 text-zinc-600 text-xs sm:text-sm flex-wrap justify-center">
+        <span class="hover:text-zinc-400 transition-colors cursor-default">Hogar</span>
+        <span class="hover:text-zinc-400 transition-colors cursor-default">Tecnología</span>
+        <span class="hover:text-zinc-400 transition-colors cursor-default">Fitness</span>
+        <span class="hover:text-zinc-400 transition-colors cursor-default">Calzado</span>
+        <span class="hover:text-zinc-400 transition-colors cursor-default">Cocina</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTop" class="fixed bottom-6 right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-black shadow-xl flex items-center justify-center opacity-0 invisible translate-y-4 transition-all duration-300 hover:scale-110 hover:bg-zinc-200" aria-label="Volver arriba">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Back to top
+    const btn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        btn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+        btn.classList.add('opacity-100', 'visible', 'translate-y-0');
+      } else {
+        btn.classList.remove('opacity-100', 'visible', 'translate-y-0');
+        btn.classList.add('opacity-0', 'invisible', 'translate-y-4');
+      }
+    });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>
